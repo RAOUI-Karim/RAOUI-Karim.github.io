@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karim RAOUI — Ingénieur Réseau &amp; Sécurité</title>
+<meta name="description" content="Ingénieur réseau &amp; sécurité basé à Betton (35), Rennes. LAN/WAN, BGP/OSPF, SD-WAN, firewalling Palo Alto &amp; Fortinet, Zscaler, Cisco ISE. 9 ans d'expérience en BUILD et en RUN.">
+<meta property="og:title" content="Karim RAOUI — Ingénieur Réseau &amp; Sécurité">
+<meta property="og:description" content="LAN/WAN, routage, SD-WAN, firewalling et Zero Trust sur des infrastructures multi-sites. Basé à Betton (35), région de Rennes.">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F6FC;
+    --card:#FFFFFF;
+    --ink:#0A1C2E;
+    --muted:#4E657C;
+    --rule:#C9D5E2;
+    --blue:#1B4DFF;
+    --up:#0E9F6E;
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  }
+  body{
+    margin:0;
+    background-color:#F4F8FC;
+    background-image:
+      radial-gradient(900px 520px at 82% -12%, rgba(27,77,255,.13), transparent 62%),
+      radial-gradient(760px 460px at -8% 22%, rgba(14,159,110,.10), transparent 60%),
+      linear-gradient(180deg,#F8FAFD 0%, #E9EFF7 100%);
+    background-attachment:fixed;
+    background-repeat:no-repeat;
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:16.5px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.04;margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- top bar ---------- */
+  .bar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,249,253,.82);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--rule);
+  }
+  .bar-in{max-width:var(--maxw);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px}
+  .brand{font-family:"Archivo";font-weight:700;letter-spacing:-.02em;font-size:16px;text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--blue)}
+  .nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+  .nav a{
+    font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;
+    text-decoration:none;color:var(--muted);padding:4px 0;border-bottom:1px solid transparent;
+  }
+  .nav a:hover,.nav a:focus-visible{color:var(--ink);border-bottom-color:var(--blue)}
+  @media (max-width:760px){.nav{display:none}}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:10px;background:var(--ink);color:#fff;padding:8px 12px;z-index:99}
+
+  /* ---------- hero ---------- */
+  .hero{padding:74px 0 56px}
+  .eyebrow{
+    font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:24px;flex-wrap:wrap
+  }
+  .led{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 0 4px rgba(14,159,110,.16);flex:none}
+  .hero h1{font-size:clamp(2.3rem,6.2vw,4.35rem)}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .lede{max-width:60ch;margin:26px 0 0;color:var(--muted);font-size:1.06rem}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:52px;align-items:center}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .btn{
+    font-family:"IBM Plex Mono";font-size:13px;letter-spacing:.04em;text-decoration:none;
+    padding:12px 20px;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:transform .15s ease, background .15s ease
+  }
+  .btn:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+  .btn.ghost:hover{border-color:var(--blue);color:var(--blue);background:transparent}
+
+  /* schematic panel */
+  .panel{background:var(--card);border:1px solid var(--rule);padding:20px}
+  .panel-h{font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:14px}
+  svg .lbl{font-family:"IBM Plex Mono";font-size:9.5px;fill:#4E657C;letter-spacing:.06em}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:20px}
+  .fact{background:var(--card);padding:14px 16px}
+  .fact dt{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+  .fact dd{margin:0;font-size:14.5px;font-weight:500}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;border-top:1px solid var(--rule)}
+  .sec-h{display:flex;align-items:baseline;gap:16px;margin-bottom:38px;flex-wrap:wrap}
+  .sec-h span{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+  .sec-h h2{font-size:clamp(1.6rem,3.4vw,2.35rem)}
+  .sec-h p{margin:0;color:var(--muted);font-size:.95rem;max-width:46ch}
+
+  /* ---------- timeline (signature) ---------- */
+  .trace{position:relative;padding-left:0}
+  .hop{
+    display:grid;grid-template-columns:96px 34px minmax(0,1fr);gap:0;
+    opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease
+  }
+  .hop.in{opacity:1;transform:none}
+  @media (max-width:700px){.hop{grid-template-columns:60px 28px minmax(0,1fr)}}
+  .hop-year{
+    font-family:"Archivo";font-weight:700;font-size:clamp(1.05rem,2.4vw,1.5rem);
+    letter-spacing:-.02em;padding-top:26px;color:var(--ink)
+  }
+  .hop-rail{position:relative}
+  .hop-rail::before{
+    content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;
+    background:repeating-linear-gradient(var(--rule) 0 5px, transparent 5px 10px);transform:translateX(-.5px)
+  }
+  .hop:last-child .hop-rail::before{bottom:auto;height:38px}
+  .node{
+    position:absolute;left:50%;top:32px;width:11px;height:11px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--rule);transform:translate(-50%,-50%);
+    transition:border-color .4s ease, box-shadow .4s ease, background .4s ease
+  }
+  .hop.in .node{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 5px rgba(27,77,255,.14)}
+  .hop:first-child .node{border-color:var(--up);background:var(--up);box-shadow:0 0 0 5px rgba(14,159,110,.18)}
+  .hop-body{padding:20px 0 40px 22px}
+  .hop-body h3{font-size:1.18rem;font-weight:700}
+  .hop-meta{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.05em;color:var(--muted);margin:7px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+  .hop-meta b{font-weight:500;color:var(--blue)}
+  .hop ul{margin:0;padding-left:17px;color:var(--muted);font-size:.95rem}
+  .hop li{margin-bottom:5px}
+  .hop li::marker{color:var(--rule)}
+
+  /* ---------- skills ---------- */
+  .stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .cell{background:var(--card);padding:22px}
+  .cell h3{font-size:.82rem;font-family:"IBM Plex Mono";font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    font-family:"IBM Plex Mono";font-size:12px;padding:4px 9px;
+    border:1px solid var(--rule);color:var(--ink);background:var(--paper);transition:border-color .15s,color .15s
+  }
+  .chip:hover{border-color:var(--blue);color:var(--blue)}
+  .chip.key{border-color:rgba(27,77,255,.4);color:var(--blue);background:rgba(27,77,255,.06)}
+
+  /* ---------- two-col ---------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  @media (max-width:800px){.duo{grid-template-columns:1fr;gap:34px}}
+  .rows{border-top:1px solid var(--rule)}
+  .row{display:flex;gap:18px;padding:15px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+  .row .y{font-family:"IBM Plex Mono";font-size:12.5px;color:var(--blue);flex:none;width:88px;letter-spacing:.03em}
+  .row .t{font-size:.95rem}
+  .row .t small{display:block;color:var(--muted);font-size:.85rem}
+  .bar-lvl{height:3px;background:var(--rule);flex:1;position:relative;max-width:120px;align-self:center}
+  .bar-lvl i{position:absolute;left:0;top:0;bottom:0;background:var(--blue)}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--ink);color:#E7EEF6;border-top:none;margin-top:0}
+  .contact h2{color:#fff}
+  .contact .sec-h span{color:#7FA0FF}
+  .contact a.mail{
+    font-family:"Archivo";font-weight:700;font-size:clamp(1.25rem,4vw,2.4rem);letter-spacing:-.03em;
+    color:#fff;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.28);word-break:break-word
+  }
+  .contact a.mail:hover{border-bottom-color:#7FA0FF;color:#B9CCFF}
+  .clines{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:40px}
+  .cline dt{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8FA6BC;margin-bottom:6px}
+  .cline dd{margin:0}
+  .cline a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+  .cline a:hover{color:#B9CCFF}
+  footer{padding:26px 0;font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.06em;color:#8FA6BC;border-top:1px solid rgba(255,255,255,.14);margin-top:44px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">Karim RAOUI <span>/</span> Réseau &amp; Sécurité</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#profil">Profil</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#formation">Formation</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><span class="led" aria-hidden="true"></span> Betton (35) · Rennes &amp; Grand Ouest · Ouvert aux opportunités</p>
+      <h1>Je conçois, sécurise et exploite des réseaux <em>multi-sites</em> qui ne tombent pas.</h1>
+      <p class="lede">Ingénieur réseau &amp; sécurité, 9 ans de terrain en BUILD comme en RUN. Routage BGP/OSPF, SD-WAN, firewalling Palo Alto et Fortinet, accès Zero Trust Zscaler, NAC Cisco ISE — de la maquette à la bascule en production, sans coupure de service.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Me contacter</a>
+        <a class="btn ghost" href="#parcours">Voir le parcours</a>
+        <a class="btn ghost" href="assets/CV-Karim-RAOUI.pdf">Télécharger le CV (PDF)</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="panel-h"><span>Domaines d'intervention</span><span>link up</span></div>
+        <svg id="topo" viewBox="0 0 320 210" role="img" aria-label="Schéma d'une architecture réseau : Internet, pare-feu, cœur de réseau, sites distants et accès distant sécurisé.">
+          <defs>
+            <path id="p1" d="M52 34 L160 34 L160 74"/>
+            <path id="p2" d="M160 104 L160 140 L70 140 L70 170"/>
+            <path id="p3" d="M160 104 L160 140 L250 140 L250 170"/>
+          </defs>
+          <g fill="none" stroke="#C9D5E2" stroke-width="1.2" stroke-dasharray="4 4">
+            <use href="#p1"/><use href="#p2"/><use href="#p3"/>
+          </g>
+
+          <g stroke="#0A1C2E" stroke-width="1.3" fill="#FFFFFF">
+            <rect x="16" y="22" width="72" height="24"/>
+            <rect x="118" y="74" width="84" height="30" fill="#0A1C2E"/>
+            <rect x="34" y="170" width="72" height="24"/>
+            <rect x="214" y="170" width="72" height="24"/>
+          </g>
+          <text class="lbl" x="52" y="38" text-anchor="middle">INTERNET / WAN</text>
+          <text class="lbl" x="160" y="93" text-anchor="middle" fill="#FFFFFF">FIREWALL · SD-WAN</text>
+          <text class="lbl" x="70" y="186" text-anchor="middle">SITE / LAN</text>
+          <text class="lbl" x="250" y="186" text-anchor="middle">DATACENTER</text>
+          <text class="lbl" x="212" y="132" fill="#1B4DFF">BGP · OSPF · IPSEC</text>
+
+          <circle r="4" fill="#1B4DFF">
+            <animateMotion dur="3.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+              <mpath href="#p1"/>
+            </animateMotion>
+          </circle>
+          <circle r="4" fill="#1B4DFF" opacity=".85">
+            <animateMotion dur="4.2s" begin="1.1s" repeatCount="indefinite">
+              <mpath href="#p2"/>
+            </animateMotion>
+          </circle>
+          <circle r="4" fill="#0E9F6E" opacity=".85">
+            <animateMotion dur="4.2s" begin="2.4s" repeatCount="indefinite">
+              <mpath href="#p3"/>
+            </animateMotion>
+          </circle>
+        </svg>
+      </div>
+
+      <dl class="facts">
+        <div class="fact"><dt>Expérience</dt><dd>9 ans en réseau &amp; sécurité</dd></div>
+        <div class="fact"><dt>Poste actuel</dt><dd>Orange Cyberdéfense · Rennes</dd></div>
+        <div class="fact"><dt>Formation</dt><dd>Ingénieur systèmes &amp; réseaux</dd></div>
+        <div class="fact"><dt>Langues</dt><dd>FR · AR · EN · IT</dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<section id="profil">
+  <div class="wrap">
+    <div class="sec-h">
+      <span>Profil</span>
+      <h2>BUILD et RUN, sur la même infrastructure</h2>
+    </div>
+    <div class="duo">
+      <p style="margin:0;font-size:1.03rem">
+        Mon métier commence à la maquette et finit au ticket P1 résolu à 3 h du matin. J'interviens sur la conception d'architectures LAN/WAN multi-sites, les migrations d'infrastructures, la sécurisation des accès et l'exploitation quotidienne : routage BGP/OSPF/EIGRP, MPLS, QoS, NAT, VPN IPsec, segmentation par VLAN et politiques de filtrage.
+      </p>
+      <p style="margin:0;font-size:1.03rem;color:var(--muted)">
+        Côté sécurité, je travaille au quotidien sur Palo Alto, Fortinet, Stormshield et Check Point, sur les accès distants (GlobalProtect, Pulse, F5) et sur les architectures Zero Trust avec Zscaler ZIA/ZPA. J'associe cela au contrôle d'accès réseau (Cisco ISE, RADIUS, NPS) et à la gestion des identités sur Azure AD / Entra ID et Okta. Sur des environnements hybrides on-premise et cloud, avec des utilisateurs qui n'ont pas à savoir que la bascule a eu lieu.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <div class="sec-h">
+      <span>Parcours</span>
+      <h2>Chaque poste, un saut de plus</h2>
+      <p>Du support terrain à l'ingénierie réseau &amp; sécurité, entre Casablanca, Bologne, Nantes et Rennes.</p>
+    </div>
+
+    <div class="trace">
+
+      <article class="hop">
+        <div class="hop-year">2026</div>
+        <div class="hop-rail"><span class="node" aria-hidden="true"></span></div>
+        <div class="hop-body">
+          <h3>Ingénieur réseaux &amp; sécurité — R&amp;S Telecom (Orange Cyberdéfense)</h3>
+          <p class="hop-meta"><span>Rennes, France</span> · <b>Janvier 2026 → Présent</b></p>
+          <ul>
+            <li>Configuration, gestion et maintenance des routeurs et switchs Cisco, optimisation des réseaux LAN/WAN IPv4.</li>
+            <li>Authentification et contrôle d'accès réseau : Cisco ISE, Cisco CAR, RADIUS.</li>
+            <li>Administration du proxy Zscaler (ZIA/ZPA) pour le filtrage web et la sécurisation des accès Zero Trust.</li>
+            <li>Intégration de l'authentification et des applications avec Azure AD (Entra ID) et Okta : SSO, gestion des identités et des accès (IAM).</li>
+            <li>Analyse et résolution des incidents réseau, recommandations d'évolution en vue d'une migration vers une nouvelle plateforme RADIUS.</li>
+            <li>Documentation technique et rédaction de procédures d'exploitation.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="hop">
+        <div class="hop-year">2022</div>
+        <div class="hop-rail"><span class="node" aria-hidden="true"></span></div>
+        <div class="hop-body">
+          <h3>Ingénieur réseaux — Wemoov (HOP! Air France)</h3>
+          <p class="hop-meta"><span>Nantes, France</span> · <b>Juillet 2022 → Décembre 2025</b></p>
+          <ul>
+            <li>Réseau : modèle OSI, TCP/IP, IPv6, MPLS, OSPFv2/v3, RIP/ng, BGP, SNMP, VRRP, STP, VLAN.</li>
+            <li>Architectures LAN / WAN / MAN / MPLS.</li>
+            <li>Switching HP Aruba, Cisco et Huawei : routage, VLAN et routage inter-VLAN, spanning tree, EtherChannel, stack et stack virtuel.</li>
+            <li>SD-WAN / SASE.</li>
+            <li>Switchs SAN Cisco et Broadcom : configuration et gestion.</li>
+            <li>VPN, proxy et reverse proxy : VPN Pulse, F5, GlobalProtect.</li>
+            <li>Contrôleurs Wi-Fi Cisco et Aruba.</li>
+            <li>Sécurité : SSL, IPsec, Kerberos, cryptographie.</li>
+            <li>Gestion des vulnérabilités : Tenable.sc et Tenable.io.</li>
+            <li>Supervision : Zabbix et Nagios.</li>
+            <li>Firewalls : WatchGuard, Palo Alto, FortiGate.</li>
+            <li>Filtrage web : WAF et reverse proxy Nginx.</li>
+            <li>Création et analyse des règles de filtrage.</li>
+            <li>Création et gestion des VPN, analyse des problèmes de règles et des incidents VPN.</li>
+            <li>Gestion des logs : Syslog, SolarWinds.</li>
+            <li>Gestion RADIUS Wi-Fi (HP Aruba) et RADIUS NPS.</li>
+            <li>Rédaction des procédures techniques.</li>
+            <li>Prise en charge des incidents réseau et télécom : diagnostic, qualification et résolution des incidents utilisateurs.</li>
+            <li>Analyse des problèmes de routage : routage asymétrique, problèmes ARP.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="hop">
+        <div class="hop-year">2018</div>
+        <div class="hop-rail"><span class="node" aria-hidden="true"></span></div>
+        <div class="hop-body">
+          <h3>Administrateur systèmes et réseaux — Raoui Systems</h3>
+          <p class="hop-meta"><span>Rennes, France</span> · <b>Février 2018 → Juin 2022</b></p>
+          <ul>
+            <li>Administration complète des infrastructures clientes : parc informatique, serveurs, firewalls, stockage et sauvegardes, antivirus, messagerie et PABX.</li>
+            <li>Mise en place de firewalls Stormshield, Palo Alto, Forcepoint, Fortinet, Check Point et Cisco.</li>
+            <li>Switching Cisco, HP, Aruba, Extreme Networks, Avaya, Alcatel et Meraki.</li>
+            <li>Accès distants et publication : VPN Pulse, F5, Forcepoint, HAProxy.</li>
+            <li>Déploiement de serveurs FTP et web, messagerie MS Exchange, solution de sauvegarde Veeam.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="hop">
+        <div class="hop-year">2018</div>
+        <div class="hop-rail"><span class="node" aria-hidden="true"></span></div>
+        <div class="hop-body">
+          <h3>Administrateur systèmes et réseaux — Lina Systems</h3>
+          <p class="hop-meta"><span>Casablanca, Maroc</span> · <b>Janvier 2018 → Décembre 2018</b></p>
+          <ul>
+            <li>Conception d'architectures réseau LAN, WAN, MAN et VPN : TCP/IP, cloisonnement par VLAN, routage OSPF, ACL, NAT et NAC.</li>
+            <li>Architecture de virtualisation VMware vSphere et administration vCenter (HA, DRS, vMotion).</li>
+            <li>Firewalls Stormshield, WatchGuard, Fortinet, Check Point et Cisco ; reverse proxy Nginx, VPN Pulse et GlobalProtect.</li>
+            <li>Diagnostic et résolution des incidents sur l'ensemble du système d'information.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="hop">
+        <div class="hop-year">2017</div>
+        <div class="hop-rail"><span class="node" aria-hidden="true"></span></div>
+        <div class="hop-body">
+          <h3>Technicien informatique — Techno Systems</h3>
+          <p class="hop-meta"><span>Bologne, Italie</span> · <b>Janvier 2017 → Décembre 2017</b></p>
+          <ul>
+            <li>Interventions clients : pose et configuration d'équipements Cisco (routage, VLAN, ACL, switching).</li>
+            <li>Déploiement de pare-feu Cisco Meraki chez les clients.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="hop">
+        <div class="hop-year">2014</div>
+        <div class="hop-rail"><span class="node" aria-hidden="true"></span></div>
+        <div class="hop-body">
+          <h3>Technicien informatique — Inone Technologie</h3>
+          <p class="hop-meta"><span>Casablanca, Maroc</span> · <b>Septembre 2014 → Décembre 2015</b></p>
+          <ul>
+            <li>Mise en place de réseaux informatiques et configuration des équipements HP et Cisco.</li>
+            <li>Déploiement de serveurs de messagerie MS Exchange, FTP et web chez les clients.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="hop">
+        <div class="hop-year">2013</div>
+        <div class="hop-rail"><span class="node" aria-hidden="true"></span></div>
+        <div class="hop-body">
+          <h3>Technicien informatique — Sami Consulting</h3>
+          <p class="hop-meta"><span>Casablanca, Maroc</span> · <b>Janvier 2013 → Juin 2014</b></p>
+          <ul>
+            <li>Développement d'une application web de gestion commerciale en ASP.NET et MS SQL Server.</li>
+            <li>Création de sites web.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="hop">
+        <div class="hop-year">2012</div>
+        <div class="hop-rail"><span class="node" aria-hidden="true"></span></div>
+        <div class="hop-body">
+          <h3>Technicien informatique — Epega Assurance</h3>
+          <p class="hop-meta"><span>Casablanca, Maroc</span> · <b>Janvier 2012 → Décembre 2012</b></p>
+          <ul>
+            <li>Administration du réseau d'entreprise : Active Directory, DNS, DHCP, IIS, FTP, NLB.</li>
+            <li>Virtualisation VMware vSphere et administration vCenter (HA, DRS, vMotion).</li>
+            <li>Gestion de la messagerie MS Exchange, du parc informatique et des sauvegardes.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <div class="sec-h">
+      <span>Compétences</span>
+      <h2>La stack, par couche</h2>
+      <p>En bleu, les technologies sur lesquelles j'interviens au quotidien.</p>
+    </div>
+
+    <div class="stack">
+      <div class="cell">
+        <h3>Routage &amp; commutation</h3>
+        <div class="chips">
+          <span class="chip key">BGP</span><span class="chip key">OSPFv2/v3</span><span class="chip">EIGRP</span><span class="chip">RIP/ng</span><span class="chip key">MPLS</span><span class="chip">QoS</span><span class="chip">NAT</span><span class="chip key">VLAN</span><span class="chip">Inter-VLAN</span><span class="chip">STP</span><span class="chip">VRRP</span><span class="chip">EtherChannel</span><span class="chip">Stack / VSS</span><span class="chip">IPv4 / IPv6</span><span class="chip">TCP/IP</span><span class="chip">SNMP</span>
+        </div>
+      </div>
+
+      <div class="cell">
+        <h3>Sécurité &amp; firewalling</h3>
+        <div class="chips">
+          <span class="chip key">Palo Alto</span><span class="chip key">FortiGate</span><span class="chip">Stormshield</span><span class="chip">Check Point</span><span class="chip">WatchGuard</span><span class="chip">Forcepoint</span><span class="chip">Cisco ASA</span><span class="chip key">IPsec</span><span class="chip">SSL / TLS</span><span class="chip">Kerberos</span><span class="chip">ACL</span><span class="chip">WAF</span><span class="chip">Tenable.sc / .io</span>
+        </div>
+      </div>
+
+      <div class="cell">
+        <h3>Accès distants &amp; Zero Trust</h3>
+        <div class="chips">
+          <span class="chip key">Zscaler ZIA / ZPA</span><span class="chip key">GlobalProtect</span><span class="chip">VPN Pulse</span><span class="chip">F5</span><span class="chip">Reverse proxy Nginx</span><span class="chip">HAProxy</span><span class="chip key">SD-WAN</span><span class="chip">SASE</span>
+        </div>
+      </div>
+
+      <div class="cell">
+        <h3>Identité &amp; contrôle d'accès</h3>
+        <div class="chips">
+          <span class="chip key">Cisco ISE</span><span class="chip">Cisco CAR</span><span class="chip key">RADIUS</span><span class="chip">NPS</span><span class="chip key">Azure AD / Entra ID</span><span class="chip">Okta</span><span class="chip">SSO</span><span class="chip">IAM</span><span class="chip">NAC</span>
+        </div>
+      </div>
+
+      <div class="cell">
+        <h3>Constructeurs &amp; Wi-Fi</h3>
+        <div class="chips">
+          <span class="chip key">Cisco</span><span class="chip key">HP Aruba</span><span class="chip">Huawei</span><span class="chip">Meraki</span><span class="chip">Extreme Networks</span><span class="chip">Avaya</span><span class="chip">Alcatel</span><span class="chip">Contrôleurs Wi-Fi</span><span class="chip">WPA-Enterprise</span><span class="chip">Tests de couverture</span><span class="chip">SAN Fibre Channel / iSCSI</span>
+        </div>
+      </div>
+
+      <div class="cell">
+        <h3>Supervision &amp; exploitation</h3>
+        <div class="chips">
+          <span class="chip key">Zabbix</span><span class="chip key">Nagios</span><span class="chip">Centreon</span><span class="chip">SolarWinds</span><span class="chip">Syslog / Kiwi</span><span class="chip">Kibana</span><span class="chip">IPSwitch</span><span class="chip">JobScheduler</span>
+        </div>
+      </div>
+
+      <div class="cell">
+        <h3>Systèmes &amp; virtualisation</h3>
+        <div class="chips">
+          <span class="chip">Windows Server 2003 → 2016</span><span class="chip">Debian / Ubuntu</span><span class="chip">RedHat / CentOS</span><span class="chip">macOS</span><span class="chip key">VMware vSphere / ESXi</span><span class="chip">vCenter (HA, DRS, vMotion)</span><span class="chip">Active Directory</span><span class="chip">DHCP / DNS</span><span class="chip">MS Exchange / Office 365</span><span class="chip">Veeam / Acronis</span>
+        </div>
+      </div>
+
+      <div class="cell">
+        <h3>Bases de données &amp; téléphonie</h3>
+        <div class="chips">
+          <span class="chip">MS SQL Server</span><span class="chip">MySQL / MariaDB</span><span class="chip">PostgreSQL</span><span class="chip">Asterisk</span><span class="chip">Cisco PBX</span><span class="chip">Grandstream</span><span class="chip">Mitel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="wrap">
+    <div class="sec-h">
+      <span>Formation &amp; langues</span>
+      <h2>Le socle</h2>
+    </div>
+    <div class="duo">
+      <div>
+        <div class="rows">
+          <div class="row"><span class="y">2013 — 2016</span><span class="t">Ingénieur systèmes informatiques et réseaux<small>ESTEM, Casablanca (Maroc)</small></span></div>
+          <div class="row"><span class="y">2011 — 2013</span><span class="t">Technicien spécialisé en réseaux informatiques<small>ISTA Roches Noires, Casablanca (Maroc)</small></span></div>
+          <div class="row"><span class="y">2010 — 2011</span><span class="t">Baccalauréat scientifique, option PC<small>Lycée Azhar, Casablanca (Maroc)</small></span></div>
+        </div>
+      </div>
+      <div>
+        <div class="rows">
+          <div class="row"><span class="y">Arabe</span><span class="t">Langue maternelle</span><span class="bar-lvl"><i style="width:100%"></i></span></div>
+          <div class="row"><span class="y">Français</span><span class="t">Courant</span><span class="bar-lvl"><i style="width:100%"></i></span></div>
+          <div class="row"><span class="y">Anglais</span><span class="t">Professionnel</span><span class="bar-lvl"><i style="width:70%"></i></span></div>
+          <div class="row"><span class="y">Italien</span><span class="t">Scolaire</span><span class="bar-lvl"><i style="width:40%"></i></span></div>
+        </div>
+        <p style="color:var(--muted);font-size:.93rem;margin-top:22px">Hors écran : sport, voyages, veille technologique et labs réseau à la maison.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-h">
+      <span>Contact</span>
+      <h2>Un poste, une mission, une architecture à revoir ?</h2>
+      <p style="color:#8FA6BC">Écrivez-moi le contexte et les technologies en place, je réponds sous 48 heures.</p>
+    </div>
+    <a class="mail" href="mailto:k.raoui@outlook.fr">k.raoui@outlook.fr</a>
+
+    <div class="clines">
+      <div class="cline"><dt>Téléphone</dt><dd><a href="tel:+33665177474">+33 6 65 17 74 74</a></dd></div>
+      <div class="cline"><dt>Localisation</dt><dd>35830 Betton, France</dd></div>
+      <div class="cline"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/VOTRE-PROFIL" target="_blank" rel="noopener">/in/karim-raoui</a></dd></div>
+      <div class="cline"><dt>GitHub</dt><dd><a href="https://github.com/VOTRE-COMPTE" target="_blank" rel="noopener">github.com/karim-raoui</a></dd></div>
+    </div>
+
+    <footer>
+      <span>© 2026 Karim RAOUI — Ingénieur réseau &amp; sécurité</span>
+      <span>Betton (35) · Rennes &amp; Grand Ouest</span>
+    </footer>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hops = document.querySelectorAll('.hop');
+
+  if (reduce.matches || !('IntersectionObserver' in window)) {
+    hops.forEach(function(h){ h.classList.add('in'); });
+    var svg = document.getElementById('topo');
+    if (svg && svg.pauseAnimations) svg.pauseAnimations();
+    return;
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: .15 });
+
+  hops.forEach(function(h, i){
+    h.style.transitionDelay = (Math.min(i,4) * 70) + 'ms';
+    io.observe(h);
+  });
+})();
+</script>
+</body>
+</html>
